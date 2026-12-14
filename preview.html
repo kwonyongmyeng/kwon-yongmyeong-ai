@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <title>미리보기 (임시)</title>
 <style>
-  html,body{margin:0;padding:0;background:#7a7a7a}
+  html,body{margin:0;padding:0;background:#fff}
   #f{display:block;border:0;background:#fff}
+  @media print{
+    html,body{background:#fff !important}
+    #f{margin:0 !important}
+  }
 </style>
 </head>
 <body>
@@ -15,13 +19,40 @@
   var w = parseInt(p.get('w') || '390', 10);
   var f = document.getElementById('f');
   f.style.width = w + 'px';
-  f.style.height = '1200px';
-  f.addEventListener('load', function () {
+  f.style.height = '900px';
+
+  function fit() {
     try {
-      var d = f.contentDocument.documentElement;
-      f.style.height = d.scrollHeight + 'px';
-      document.title = 'preview ' + w + ' height=' + d.scrollHeight;
-    } catch (e) { document.title = 'preview err ' + e.message; }
+      var d = f.contentDocument;
+      var h = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight);
+      f.style.height = h + 'px';
+
+      // print media overrides so the PDF capture shows the screen layout
+      var st = d.getElementById('pdf-override');
+      if (!st) {
+        st = d.createElement('style');
+        st.id = 'pdf-override';
+        st.textContent = '@media print{*{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;animation:none !important;transition:none !important}.site-header{display:block !important;position:static !important}.reveal{opacity:1 !important;transform:none !important}.toast{display:none !important}html{scroll-behavior:auto}}';
+        d.head.appendChild(st);
+      }
+
+      // page size for the capture
+      var ps = document.getElementById('pagesize');
+      if (!ps) { ps = document.createElement('style'); ps.id = 'pagesize'; document.head.appendChild(ps); }
+      ps.textContent = '@page{size:' + w + 'px ' + h + 'px;margin:0}';
+
+      var dScroll = d.documentElement.scrollWidth, dClient = d.documentElement.clientWidth;
+      document.title = 'preview w=' + w + ' h=' + h + ' scrollW=' + dScroll + ' clientW=' + dClient;
+    } catch (e) {
+      document.title = 'preview err ' + e.message;
+    }
+  }
+
+  f.addEventListener('load', function () {
+    fit();
+    setTimeout(fit, 600);
+    setTimeout(fit, 1800);
+    try { f.contentWindow.addEventListener('load', fit); } catch (e) {}
   });
 </script>
 </body>
