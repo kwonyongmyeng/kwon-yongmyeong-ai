@@ -15,10 +15,9 @@
   var p = new URLSearchParams(location.search);
   var w = parseInt(p.get('w') || '390', 10);
   var vh = parseInt(p.get('h') || '900', 10);
-  var base = parseInt(p.get('o') || '0', 10);
+  var start = parseInt(p.get('o') || (location.hash.slice(1) || '0'), 10) || 0;
   var cols = Math.max(1, Math.floor(window.innerWidth / w));
   var grid = document.getElementById('grid');
-  var scrolled = 0;
 
   function apply(f, y) {
     try {
@@ -26,9 +25,13 @@
       win.scrollTo(0, y);
       doc.documentElement.scrollTop = y;
       doc.body.scrollTop = y;
-      scrolled++;
-      document.title = 'preview w=' + w + ' base=' + base + ' cols=' + cols + ' scrolled=' + scrolled;
-    } catch (e) { document.title = 'err ' + e.message; }
+    } catch (e) {}
+  }
+
+  function applyAll(off) {
+    var fs = grid.querySelectorAll('iframe');
+    for (var i = 0; i < fs.length; i++) apply(fs[i], off + i * vh);
+    document.title = 'cap w=' + w + ' o=' + off;
   }
 
   for (var i = 0; i < cols; i++) {
@@ -36,27 +39,33 @@
       var f = document.createElement('iframe');
       f.style.width = w + 'px';
       f.style.height = vh + 'px';
+      f.setAttribute('aria-hidden', 'true');
+      f.tabIndex = -1;
       f.src = './index.html';
       f.addEventListener('load', function () {
         try {
           var d = f.contentDocument;
-          var st = d.getElementById('cap-style');
-          if (!st) {
-            st = d.createElement('style');
+          if (!d.getElementById('cap-style')) {
+            var st = d.createElement('style');
             st.id = 'cap-style';
-            st.textContent = '.site-header{position:static !important;top:auto !important}' +
+            st.textContent = '.site-header{position:static !important;top:auto !important;border:0 !important;box-shadow:none !important}' +
               '::-webkit-scrollbar{width:0 !important;height:0 !important}' +
               'html{scrollbar-width:none !important}' +
-              '.reveal{opacity:1 !important;transform:none !important}'; 
+              '.reveal{opacity:1 !important;transform:none !important}' +
+              '.toast{display:none !important}';
             d.head.appendChild(st);
           }
         } catch (e) {}
-        apply(f, base + idx * vh);
-        setTimeout(function () { apply(f, base + idx * vh); }, 500);
+        apply(f, start + idx * vh);
+        setTimeout(function () { apply(f, start + idx * vh); }, 400);
       });
       grid.appendChild(f);
     })(i);
   }
+
+  window.addEventListener('hashchange', function () {
+    applyAll(parseInt(location.hash.slice(1) || '0', 10) || 0);
+  });
 </script>
 </body>
 </html>
