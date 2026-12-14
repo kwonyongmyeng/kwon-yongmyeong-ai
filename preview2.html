@@ -6,7 +6,7 @@
 <style>
   html,body{margin:0;padding:0;background:#fff}
   #grid{display:flex;gap:0;align-items:flex-start}
-  iframe{border:0;display:block;background:#fff}
+  iframe{border:0;display:block;background:#fff;overflow:hidden}
 </style>
 </head>
 <body>
@@ -19,18 +19,17 @@
   var cols = Math.max(1, Math.floor(window.innerWidth / w));
   var grid = document.getElementById('grid');
 
-  function apply(f, y) {
+  function shift(f, y) {
     try {
-      var win = f.contentWindow, doc = f.contentDocument;
-      win.scrollTo(0, y);
-      doc.documentElement.scrollTop = y;
-      doc.body.scrollTop = y;
+      var doc = f.contentDocument, win = f.contentWindow;
+      win.scrollTo(0, 0);
+      doc.body.style.marginTop = (-y) + 'px';
     } catch (e) {}
   }
 
   function applyAll(off) {
     var fs = grid.querySelectorAll('iframe');
-    for (var i = 0; i < fs.length; i++) apply(fs[i], off + i * vh);
+    for (var i = 0; i < fs.length; i++) shift(fs[i], off + i * vh);
     document.title = 'cap w=' + w + ' o=' + off;
   }
 
@@ -49,15 +48,20 @@
             var st = d.createElement('style');
             st.id = 'cap-style';
             st.textContent = '.site-header{position:static !important;top:auto !important;border:0 !important;box-shadow:none !important}' +
-              '::-webkit-scrollbar{width:0 !important;height:0 !important}' +
-              'html{scrollbar-width:none !important}' +
+              'html,body{overflow:hidden !important}' +
               '.reveal{opacity:1 !important;transform:none !important}' +
               '.toast{display:none !important}';
             d.head.appendChild(st);
           }
+          d.querySelectorAll('img').forEach(function (im) {
+            im.loading = 'eager';
+            im.setAttribute('loading', 'eager');
+          });
         } catch (e) {}
-        apply(f, start + idx * vh);
-        setTimeout(function () { apply(f, start + idx * vh); }, 400);
+        shift(f, start + idx * vh);
+        setTimeout(function () { shift(f, start + idx * vh); }, 600);
+        setTimeout(function () { shift(f, start + idx * vh); }, 1600);
+        setTimeout(function () { shift(f, start + idx * vh); }, 3000);
       });
       grid.appendChild(f);
     })(i);
