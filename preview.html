@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>미리보기 (임시)</title>
+<style>
+  html,body{margin:0;padding:0;background:#7a7a7a}
+  #f{display:block;border:0;background:#fff}
+</style>
+</head>
+<body>
+<iframe id="f" src="./index.html" title="미리보기"></iframe>
+<script>
+  var p = new URLSearchParams(location.search);
+  var w = parseInt(p.get('w') || '390', 10);
+  var f = document.getElementById('f');
+  f.style.width = w + 'px';
+  f.style.height = '1200px';
+  f.addEventListener('load', function () {
+    try {
+      var d = f.contentDocument.documentElement;
+      f.style.height = d.scrollHeight + 'px';
+      document.title = 'preview ' + w + ' height=' + d.scrollHeight;
+    } catch (e) { document.title = 'preview err ' + e.message; }
+  });
+</script>
+</body>
+</html>
