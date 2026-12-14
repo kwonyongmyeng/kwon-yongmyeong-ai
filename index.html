@@ -520,10 +520,17 @@
   .yt-thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .yt-thumb::after{
     content:"▶";position:absolute;inset:0;display:grid;place-items:center;
-    font-size:20px;color:#fdfaf4;background:rgba(14,22,38,.24);
-    text-shadow:0 2px 10px rgba(0,0,0,.6);transition:background .2s ease;
+    font-size:19px;color:#fdfaf4;padding-bottom:2px;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(14,22,38,.62) 0 27px, rgba(14,22,38,0) 28px),
+      rgba(14,22,38,.12);
+    text-shadow:0 2px 10px rgba(0,0,0,.55);transition:background .2s ease;
   }
-  .yt-thumb:hover::after{background:rgba(14,22,38,.1)}
+  .yt-thumb:hover::after{
+    background:
+      radial-gradient(circle at 50% 50%, rgba(176,139,79,.92) 0 27px, rgba(176,139,79,0) 28px),
+      rgba(14,22,38,.04);
+  }
   .yt-copy .skind{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;display:block;margin-bottom:12px}
   .yt-copy h3{font-size:clamp(19px,2vw,24px);color:var(--navy);margin-bottom:12px;letter-spacing:-0.025em;line-height:1.45}
   .yt-copy p{font-size:14.5px;color:#4b5464;line-height:1.85;margin-bottom:16px}
