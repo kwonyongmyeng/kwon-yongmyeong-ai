@@ -260,6 +260,11 @@
   .facts>div{background:var(--paper);padding:20px}
   .facts dt{font-size:11px;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
   .facts dd{margin:0;font-size:13.5px;font-weight:500;color:var(--navy);line-height:1.55}
+  .years{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px;border-top:1px solid var(--line);padding-top:26px}
+  .years div{text-align:center}
+  .years b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(21px,2.3vw,27px);color:var(--navy);line-height:1.2}
+  .years b i{font-style:normal;font-size:.55em;color:var(--gold);margin-left:2px;font-weight:500}
+  .years span{display:block;font-size:12px;color:var(--muted);margin-top:5px;line-height:1.4}
 
   /* ---------- programs ---------- */
   .program-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
@@ -407,6 +412,36 @@
   .field-note{
     margin-top:24px;font-size:13px;color:var(--muted);text-align:center;
   }
+
+  /* ---------- feature book ---------- */
+  .feature-book{
+    display:grid;grid-template-columns:300px 1fr;gap:clamp(26px,4vw,46px);align-items:center;
+    background:linear-gradient(135deg,#fffdf9 0%,#f5eee1 100%);border:1px solid var(--line);
+    border-radius:22px;padding:clamp(24px,3.2vw,38px);margin-bottom:26px;
+  }
+  .cover{
+    position:relative;aspect-ratio:3/4;border-radius:6px 12px 12px 6px;overflow:hidden;
+    background:linear-gradient(155deg,#243553 0%,#17233b 55%,#101a2c 100%);
+    color:#f6efdf;padding:26px 22px 22px 28px;display:flex;flex-direction:column;
+    box-shadow:0 26px 44px -30px rgba(16,26,44,.8), inset -6px 0 14px -10px rgba(0,0,0,.7);
+    border-left:5px solid #0d1626;
+  }
+  .cover::after{
+    content:"";position:absolute;right:-40%;bottom:-30%;width:120%;height:80%;
+    background:radial-gradient(circle at 30% 30%,rgba(176,139,79,.35),rgba(23,35,59,0) 62%);
+  }
+  .cover-top{font-size:9.5px;letter-spacing:.3em;color:var(--gold-light);margin-bottom:auto}
+  .cover h3{font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:#fdfaf4;letter-spacing:-0.02em;margin:16px 0 0}
+  .cover h3 em{font-style:normal;color:var(--gold-light);font-size:1.18em}
+  .cover-rule{width:34px;height:1px;background:rgba(216,195,154,.6);margin:18px 0 14px}
+  .cover-author{font-family:var(--serif);font-size:12.5px;color:#dfd7c6;letter-spacing:.1em}
+  .cover-note{font-size:10px;color:#9aa6bb;margin-top:6px;letter-spacing:.02em}
+  .feature-copy .skind{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;display:block;margin-bottom:12px}
+  .feature-copy h3{font-size:clamp(20px,2.2vw,26px);color:var(--navy);margin-bottom:12px;letter-spacing:-0.025em;line-height:1.45}
+  .feature-copy p{font-size:14.5px;color:#4b5464;line-height:1.85;margin-bottom:16px}
+  .book-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .book-chips span{font-size:12px;color:var(--navy-soft);border:1px solid #ded4c2;border-radius:999px;padding:4px 12px;background:rgba(250,247,241,.8)}
+  .feature-copy .small{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
 
   /* ---------- shelf ---------- */
   .shelf-top{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:34px}
@@ -587,14 +622,14 @@
     .stat{padding:22px 12px;border-top:1px solid var(--line)}
     .stat:nth-child(1),.stat:nth-child(2){border-top:0}
     .stat:nth-child(odd){border-left:0}
-    .about-grid,.contact-grid,.books,.shelf-top,.career-grid,.brand-band{grid-template-columns:1fr}
+    .about-grid,.contact-grid,.books,.shelf-top,.career-grid,.brand-band,.feature-book{grid-template-columns:1fr}
+    .years{grid-template-columns:repeat(2,1fr)}
     .program-grid,.sessions{grid-template-columns:1fr}
     .pcard{padding:26px 22px}
     .wflow{grid-template-columns:repeat(2,1fr)}
     .workshop-foot{gap:20px 26px}
     .wmeta{min-width:120px}
-    .steps{grid-template-columns:1fr;border-top:0}
-    .step{border-right:0;border-top:1px solid rgba(255,255,255,.14);padding:22px 0 !important}
+    .steps{grid-template-columns:1fr;border-top:0}    .step{border-right:0;border-top:1px solid rgba(255,255,255,.14);padding:22px 0 !important}
     .step b{font-size:26px;margin-bottom:8px}
     .faq-q{font-size:16px;padding:20px 2px}
     .faq-a-inner{padding:0 24px 22px 2px}
@@ -611,6 +646,7 @@
     .tpl pre{font-size:12.5px;padding:20px 16px 22px}
     .hero-tags li{font-size:11.5px;padding:5px 11px}
     .scard,.book,.vibe,.workshop{padding:24px 20px}
+    .cover{max-width:252px;margin:0 auto;width:100%}
     .toast{font-size:12.5px;padding:11px 18px;bottom:22px;white-space:normal;text-align:center;max-width:88vw}
   }
   @media (prefers-reduced-motion:reduce){
@@ -787,6 +823,12 @@
           </ul>
         </article>
       </div>
+      <dl class="years reveal" aria-label="현장 연륜">
+        <div><b>17<i>년</i></b><span>신문기자 경험</span></div>
+        <div><b>20<i>년</i></b><span>사회복지 현장 경험</span></div>
+        <div><b>12<i>년</i></b><span>비영리기관 경영 컨설팅</span></div>
+        <div><b>약 40<i>곳</i></b><span>기관 미션·비전 설계 참여</span></div>
+      </dl>
       <dl class="facts reveal">
         <div><dt>독서</dt><dd>연 80권 이상 · 독서모임 10여 년 운영</dd></div>
         <div><dt>기록</dt><dd>주 2회 이상 AI 블로그·칼럼 발행</dd></div>
@@ -1053,8 +1095,29 @@
     <div class="wrap">
       <div class="section-head reveal">
         <div class="section-label">Shelf</div>
-        <h2 id="shelf-title">경험을 글로, 글을 배움의 자료로.</h2>
-        <p>AI 활용법과 삶의 경험을 읽기 쉬운 글로 정리합니다. 직접 만든 웹앱과 연재, 전자책은 독자가 따라 해보고 자신의 일에 적용할 수 있도록 구성합니다.</p>
+        <h2 id="shelf-title">저서·전자책 &amp; 콘텐츠 서가</h2>
+        <p>AI 활용법과 삶의 경험을 글로 정리합니다. 직접 쓴 책과 만든 웹앱, 연재는 독자가 따라 해보고 자신의 일에 적용할 수 있도록 구성합니다.</p>
+      </div>
+
+      <div class="feature-book reveal">
+        <div class="cover" role="img" aria-label="전자책 표지 — 요즘 애들 마음 사로잡는 10가지 대화 기술, 권용명">
+          <span class="cover-top">E-BOOK</span>
+          <h3>요즘 애들 마음<br>사로잡는<br><em>10가지</em><br>대화 기술</h3>
+          <span class="cover-rule"></span>
+          <span class="cover-author">권용명</span>
+          <span class="cover-note">세대 간 소통과 현장 대화 기술</span>
+        </div>
+        <div class="feature-copy">
+          <span class="skind">대표 전자책</span>
+          <h3>『요즘 애들 마음 사로잡는 10가지 대화 기술』</h3>
+          <p>세대 간 소통과 현장 대화 기술을 담은 전자책입니다. 복지관·교회·기관에서 만난 사람들과 젊은 세대 사이에서 실제로 통했던 대화의 방법을 열 가지로 정리했습니다. 말문이 막힐 때 바로 꺼내 쓸 수 있는 문장과 순서로 구성했습니다.</p>
+          <div class="book-chips">
+            <span>전자책</span>
+            <span>세대 간 소통</span>
+            <span>현장 대화 기술</span>
+          </div>
+          <p class="small">전자책 열람·구매 안내는 준비되는 대로 이 페이지에 올리겠습니다.</p>
+        </div>
       </div>
 
       <div class="shelf-top">
@@ -1083,12 +1146,12 @@
           </ul>
         </article>
         <article class="book reveal">
-          <h3>전자책 · 저서</h3>
+          <h3>집필·출간 주제 전자책</h3>
           <p>AI를 처음 쓰는 분이 따라 하며 익히는 실습형 자료와, 자신의 경험을 글로 남기는 책 쓰기를 준비합니다.</p>
           <ul>
-            <li>저서 『요즘 애들 마음 사로잡는 10가지 대화 기술』</li>
             <li>ChatGPT 초보 활용 · AI 업무 실습</li>
-            <li>나의 일상을 기록하는 글쓰기 · 경험을 정리하는 책 쓰기</li>
+            <li>나의 일상을 기록하는 글쓰기</li>
+            <li>경험을 정리하는 책 쓰기</li>
           </ul>
         </article>
       </div>
