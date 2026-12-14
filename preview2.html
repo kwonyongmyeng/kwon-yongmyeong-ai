@@ -38,6 +38,19 @@
       f.style.height = vh + 'px';
       f.src = './index.html';
       f.addEventListener('load', function () {
+        try {
+          var d = f.contentDocument;
+          var st = d.getElementById('cap-style');
+          if (!st) {
+            st = d.createElement('style');
+            st.id = 'cap-style';
+            st.textContent = '.site-header{position:static !important;top:auto !important}' +
+              '::-webkit-scrollbar{width:0 !important;height:0 !important}' +
+              'html{scrollbar-width:none !important}' +
+              '.reveal{opacity:1 !important;transform:none !important}'; 
+            d.head.appendChild(st);
+          }
+        } catch (e) {}
         apply(f, base + idx * vh);
         setTimeout(function () { apply(f, base + idx * vh); }, 500);
       });
