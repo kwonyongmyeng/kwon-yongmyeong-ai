@@ -507,11 +507,39 @@
   .book ul{display:grid;gap:9px}
   .book ul li{font-size:13.5px;color:#3f4857;padding-left:18px;position:relative;line-height:1.65}
   .book ul li::before{content:"—";position:absolute;left:0;color:var(--gold-light)}
+  /* ---------- youtube band ---------- */
+  .yt-band{
+    display:grid;grid-template-columns:minmax(0,330px) 1fr;gap:clamp(24px,3.6vw,44px);align-items:center;
+    background:linear-gradient(135deg,#fffdf9 0%,#f3ecdf 100%);border:1px solid var(--line);
+    border-radius:22px;padding:clamp(24px,3.2vw,36px);margin-bottom:34px;
+  }
+  .yt-thumb{
+    position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
+    background:#0e1626;box-shadow:0 26px 44px -34px rgba(16,26,44,.85);
+  }
+  .yt-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .yt-thumb::after{
+    content:"▶";position:absolute;inset:0;display:grid;place-items:center;
+    font-size:20px;color:#fdfaf4;background:rgba(14,22,38,.24);
+    text-shadow:0 2px 10px rgba(0,0,0,.6);transition:background .2s ease;
+  }
+  .yt-thumb:hover::after{background:rgba(14,22,38,.1)}
+  .yt-copy .skind{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;display:block;margin-bottom:12px}
+  .yt-copy h3{font-size:clamp(19px,2vw,24px);color:var(--navy);margin-bottom:12px;letter-spacing:-0.025em;line-height:1.45}
+  .yt-copy p{font-size:14.5px;color:#4b5464;line-height:1.85;margin-bottom:16px}
+  .yt-links{display:flex;flex-wrap:wrap;gap:10px 18px}
+  .yt-links a{
+    font-size:13px;color:var(--navy);display:inline-flex;align-items:center;gap:6px;
+    border-bottom:1px solid #ded4c2;padding-bottom:3px;transition:border-color .2s ease,color .2s ease;
+  }
+  .yt-links a::after{content:"↗";color:var(--gold);font-size:11.5px}
+  .yt-links a:hover{border-bottom-color:var(--gold);color:var(--gold)}
+
   .channels{
     border-top:1px solid var(--line);padding-top:30px;
   }
   .channels h3{font-size:15px;color:var(--navy);letter-spacing:.02em;margin-bottom:16px}
-  .ch-list{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .ch-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
   .ch{
     display:flex;flex-direction:column;gap:4px;background:var(--paper);border:1px solid var(--line);
     border-radius:12px;padding:16px 18px;transition:border-color .2s ease,transform .2s ease;
@@ -659,7 +687,7 @@
     .stat{padding:22px 12px;border-top:1px solid var(--line)}
     .stat:nth-child(1),.stat:nth-child(2){border-top:0}
     .stat:nth-child(odd){border-left:0}
-    .about-grid,.contact-grid,.books,.shelf-top,.career-grid,.brand-band,.feature-book,.gallery-hero{grid-template-columns:1fr}
+    .about-grid,.contact-grid,.books,.shelf-top,.career-grid,.brand-band,.feature-book,.gallery-hero,.yt-band{grid-template-columns:1fr}
     .years{grid-template-columns:repeat(2,1fr)}
     .poster-grid{grid-template-columns:repeat(2,1fr)}
     .reviews-grid{grid-template-columns:1fr}
@@ -1249,7 +1277,7 @@
       <div class="section-head reveal">
         <div class="section-label">Shelf</div>
         <h2 id="shelf-title">저서·전자책 &amp; 콘텐츠 서가</h2>
-        <p>AI 활용법과 삶의 경험을 글로 정리합니다. 직접 쓴 책과 만든 웹앱, 연재는 독자가 따라 해보고 자신의 일에 적용할 수 있도록 구성합니다.</p>
+        <p>AI 활용법과 삶의 경험을 글로 정리합니다. 직접 쓴 책과 만든 웹앱, 연재와 유튜브 영상은 독자가 따라 해보고 자신의 일에 적용할 수 있도록 구성합니다.</p>
       </div>
 
       <div class="feature-book reveal">
@@ -1263,7 +1291,7 @@
         <div class="feature-copy">
           <span class="skind">대표 전자책</span>
           <h3>『요즘 애들 마음 사로잡는 10가지 대화 기술』</h3>
-          <p>세대 간 소통과 현장 대화 기술을 담은 전자책입니다. 복지관·교회·기관에서 만난 사람들과 젊은 세대 사이에서 실제로 통했던 대화의 방법을 열 가지로 정리했습니다. 말문이 막힐 때 바로 꺼내 쓸 수 있는 문장과 순서로 구성했습니다.</p>
+          <p>세대 간 소통과 현장 대화 기술을 담은 전자책입니다. 복지관·기관에서 만난 사람들과 젊은 세대 사이에서 실제로 통했던 대화의 방법을 열 가지로 정리했습니다. 말문이 막힐 때 바로 꺼내 쓸 수 있는 문장과 순서로 구성했습니다.</p>
           <div class="book-chips">
             <span>전자책</span>
             <span>세대 간 소통</span>
@@ -1315,6 +1343,26 @@
         </article>
       </div>
 
+      <div class="yt-band reveal">
+        <a class="yt-thumb" href="https://youtu.be/TyPdUolrEoA" target="_blank" rel="noopener" aria-label="대표 영상 보기 — 홍경래 난, 거상들은 왜 조선의 운명을 걸고 투자를 했나?">
+          <img src="./images/youtube-yeoksasaegil.jpg" alt="유튜브 채널 역사새길 대표 영상 《홍경래 난, 거상들은 왜 조선의 운명을 걸고 투자를 했나?》 썸네일" loading="lazy" width="1280" height="720">
+        </a>
+        <div class="yt-copy">
+          <span class="skind">YouTube · 역사 채널</span>
+          <h3>유튜브 ‘역사새길’ — 사료로 읽는 한국사·세계사</h3>
+          <p>한국사와 세계사의 결정적 순간을 기록으로 확인해 이야기로 풀어내는 유튜브 채널입니다. 대표 영상 《홍경래 난, 거상들은 왜 조선의 운명을 걸고 투자를 했나?》(2026.12.10 · 16분 34초)는 《순조실록》과 한국민족문화대백과사전 기록을 따라, 반란을 움직인 거상 이희저와 우군칙의 자금줄을 추적했습니다. 장면 그림과 영상은 AI 에디토리얼 일러스트로 제작했습니다.</p>
+          <div class="book-chips">
+            <span>역사 스토리텔링</span>
+            <span>순조실록 사료 고증</span>
+            <span>AI 에디토리얼 일러스트</span>
+          </div>
+          <div class="yt-links">
+            <a href="https://www.youtube.com/@%EC%97%AD%EC%82%AC%EC%83%88%EA%B8%B8" target="_blank" rel="noopener">역사새길 유튜브 보기</a>
+            <a href="https://youtu.be/TyPdUolrEoA" target="_blank" rel="noopener">대표 영상 바로가기</a>
+          </div>
+        </div>
+      </div>
+
       <div class="channels">
         <h3>운영 채널 바로가기</h3>
         <div class="ch-list">
@@ -1329,6 +1377,9 @@
           </a>
           <a class="ch" href="https://infobox49891.tistory.com" target="_blank" rel="noopener">
             <b>티스토리</b><span>AIRO 님의 블로그</span>
+          </a>
+          <a class="ch" href="https://www.youtube.com/@%EC%97%AD%EC%82%AC%EC%83%88%EA%B8%B8" target="_blank" rel="noopener">
+            <b>YouTube</b><span>역사새길</span>
           </a>
         </div>
       </div>
