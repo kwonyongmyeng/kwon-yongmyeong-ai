@@ -415,27 +415,18 @@
 
   /* ---------- feature book ---------- */
   .feature-book{
-    display:grid;grid-template-columns:300px 1fr;gap:clamp(26px,4vw,46px);align-items:center;
+    display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(26px,4vw,46px);align-items:center;
     background:linear-gradient(135deg,#fffdf9 0%,#f5eee1 100%);border:1px solid var(--line);
     border-radius:22px;padding:clamp(24px,3.2vw,38px);margin-bottom:26px;
   }
-  .cover{
-    position:relative;aspect-ratio:3/4;border-radius:6px 12px 12px 6px;overflow:hidden;
-    background:linear-gradient(155deg,#243553 0%,#17233b 55%,#101a2c 100%);
-    color:#f6efdf;padding:26px 22px 22px 28px;display:flex;flex-direction:column;
-    box-shadow:0 26px 44px -30px rgba(16,26,44,.8), inset -6px 0 14px -10px rgba(0,0,0,.7);
-    border-left:5px solid #0d1626;
+  .book-visual{
+    margin:0;width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:10px;overflow:hidden;box-shadow:0 26px 44px -32px rgba(16,26,44,.45);
+    display:flex;align-items:center;justify-content:center;
   }
-  .cover::after{
-    content:"";position:absolute;right:-40%;bottom:-30%;width:120%;height:80%;
-    background:radial-gradient(circle at 30% 30%,rgba(176,139,79,.35),rgba(23,35,59,0) 62%);
+  .book-visual img{
+    display:block;width:100%;height:auto;max-height:100%;aspect-ratio:1140/1037;object-fit:contain;border-radius:10px;
   }
-  .cover-top{font-size:9.5px;letter-spacing:.3em;color:var(--gold-light);margin-bottom:auto}
-  .cover h3{font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:#fdfaf4;letter-spacing:-0.02em;margin:16px 0 0}
-  .cover h3 em{font-style:normal;color:var(--gold-light);font-size:1.18em}
-  .cover-rule{width:34px;height:1px;background:rgba(216,195,154,.6);margin:18px 0 14px}
-  .cover-author{font-family:var(--serif);font-size:12.5px;color:#dfd7c6;letter-spacing:.1em}
-  .cover-note{font-size:10px;color:#9aa6bb;margin-top:6px;letter-spacing:.02em}
   .feature-copy .skind{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;display:block;margin-bottom:12px}
   .feature-copy h3{font-size:clamp(20px,2.2vw,26px);color:var(--navy);margin-bottom:12px;letter-spacing:-0.025em;line-height:1.45}
   .feature-copy p{font-size:14.5px;color:#4b5464;line-height:1.85;margin-bottom:16px}
@@ -724,7 +715,7 @@
     .tpl pre{font-size:12.5px;padding:20px 16px 22px}
     .hero-tags li{font-size:11.5px;padding:5px 11px}
     .scard,.book,.vibe,.workshop{padding:24px 20px}
-    .cover{max-width:252px;margin:0 auto;width:100%}
+    .book-visual{max-width:340px;margin:0 auto}
     .toast{font-size:12.5px;padding:11px 18px;bottom:22px;white-space:normal;text-align:center;max-width:88vw}
   }
   @media (prefers-reduced-motion:reduce){
@@ -1288,13 +1279,9 @@
       </div>
 
       <div class="feature-book reveal">
-        <div class="cover" aria-hidden="true">
-          <span class="cover-top">E-BOOK</span>
-          <h3>요즘 애들 마음<br>사로잡는<br><em>10가지</em><br>대화 기술</h3>
-          <span class="cover-rule"></span>
-          <span class="cover-author">권용명</span>
-          <span class="cover-note">세대 간 소통과 현장 대화 기술</span>
-        </div>
+        <figure class="book-visual">
+          <img src="./images/book-mockup.jpg" alt="『요즘 애들 마음 사로잡는 10가지 대화 기술』 종이책과 킨들 전자책 표지 목업" width="1140" height="1037" loading="lazy" decoding="async">
+        </figure>
         <div class="feature-copy">
           <span class="skind">대표 전자책</span>
           <h3>『요즘 애들 마음 사로잡는 10가지 대화 기술』</h3>
