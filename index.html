@@ -489,6 +489,16 @@
     word-break:normal;overflow-wrap:break-word;display:flex;align-items:center;gap:7px;
   }
   .scard .surl::after{content:"↗";color:var(--gold);font-size:13px}
+  .scard-links{margin-top:auto;display:grid;gap:10px}
+  .scard-links a{
+    display:flex;flex-direction:column;gap:3px;padding:13px 16px;
+    border:1px solid var(--line);border-radius:12px;background:rgba(241,235,224,.45);
+    transition:border-color .2s ease,transform .2s ease;
+  }
+  .scard-links a:hover{border-color:var(--gold-light);transform:translateY(-2px)}
+  .scard-links b{font-size:14px;font-weight:500;color:var(--navy);display:flex;align-items:center;gap:6px;line-height:1.5}
+  .scard-links b::after{content:"↗";font-size:11px;color:var(--gold)}
+  .scard-links span{font-size:11.5px;color:var(--muted);overflow-wrap:break-word}
   .books{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin-bottom:34px}
   .book{
     background:rgba(241,235,224,.5);border:1px solid var(--line);border-radius:var(--radius);padding:30px;
@@ -1302,12 +1312,25 @@
           <p>마음을 건네는 캐릭터 브랜드. 36종 이모티콘과 굿즈, 수공예 소품을 만들고 이모티콘 작가 클래스·기관 특강을 엽니다.</p>
           <span class="surl">heartkong-studio.yongmyeng.chatgpt.site</span>
         </a>
-        <a class="scard reveal" href="https://munmu-timeline.vercel.app" target="_blank" rel="noopener">
+        <div class="scard reveal">
           <span class="skind">Web App · 웹앱</span>
-          <h3>드라마 《문무》 동서양 비교연표</h3>
-          <p>7세기 삼국·당·왜와 서양의 흐름을 한 화면에서 겹쳐 보는 비교연표. 시대·연표·인물 세 개의 탭으로 구성했습니다.</p>
-          <span class="surl">munmu-timeline.vercel.app</span>
-        </a>
+          <h3>문무 연표 · 동서양 역사 탐험 · 역사 지형도</h3>
+          <p>드라마 《문무》의 7세기 동서양 비교연표, 589~700년을 연도별 사건·인물 16명·퀴즈로 탐험하는 《문무 | 동서양 역사 탐험》, 그리고 고조선부터 2025년까지 국경이 움직이는 역사 지도 18종(한국사·중국·일본·로마·유럽·몽골·이슬람·아메리카·아프리카 등)을 담은 《역사 지형도》를 한 묶음으로 모았습니다.</p>
+          <div class="scard-links">
+            <a href="https://munmu-timeline.vercel.app" target="_blank" rel="noopener noreferrer">
+              <b>드라마 《문무》 동서양 비교연표</b>
+              <span>munmu-timeline.vercel.app</span>
+            </a>
+            <a href="https://munmu-history-atlas.yongmyeng.chatgpt.site/" target="_blank" rel="noopener noreferrer">
+              <b>문무 | 동서양 역사 탐험</b>
+              <span>munmu-history-atlas.yongmyeng.chatgpt.site</span>
+            </a>
+            <a href="https://history-maps-jade.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <b>역사 지형도 — 연도를 따라 움직이는 역사 지도</b>
+              <span>history-maps-jade.vercel.app</span>
+            </a>
+          </div>
+        </div>
         <a class="scard reveal" href="https://vibe-coding-instructor-course.yongmyeng.chatgpt.site/" target="_blank" rel="noopener">
           <span class="skind">Course Page · 과정 안내</span>
           <h3>바이브 코딩으로 강사 홈페이지 만들기</h3>
